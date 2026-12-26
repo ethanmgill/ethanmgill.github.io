@@ -11,42 +11,42 @@ const trees = [[285, 318], [305, 304], [324, 322], [345, 306], [268, 302], [700,
     role="img"
     aria-label="Made-up road map. Your van is shown exactly. Three other travelers appear only as wide shaded areas until they agree to meet."
   >
-    <rect width="100%" height="100%" fill="#dfe5d3"></rect>
-    <path d="M560 150q50-48 112-22t22 72-92 20-84-20 42-50z" fill="#a9ced1"></path>
-    <path d="M0 330q60 20 90 80t10 60H0z" fill="#a9ced1"></path>
+    <rect width="100%" height="100%" class="land"></rect>
+    <path d="M560 150q50-48 112-22t22 72-92 20-84-20 42-50z" class="water"></path>
+    <path d="M0 330q60 20 90 80t10 60H0z" class="water"></path>
     {
       hills.map(([x, y, s]) => (
         <g transform={`translate(${x} ${y}) scale(${s})`}>
-          <path d="M-46 24L-8-34 34 24z" fill="#b4bfa4" />
-          <path d="M-8-34L34 24H4z" fill="#9fad90" />
+          <path d="M-46 24L-8-34 34 24z" class="hill" />
+          <path d="M-8-34L34 24H4z" class="hill-shade" />
         </g>
       ))
     }
-    {trees.map(([x, y]) => <path d={`M${x - 8} ${y + 10}l8-24 8 24z`} fill="#7f9f82" />)}
+    {trees.map(([x, y]) => <path d={`M${x - 8} ${y + 10}l8-24 8 24z`} class="tree" />)}
     <g fill="none" stroke-linecap="round">
-      {roads.map(({ path }) => <path d={path} stroke="#c0c8b4" stroke-width="15" />)}
-      {roads.map(({ path }) => <path d={path} stroke="#fbfaf4" stroke-width="10" />)}
+      {roads.map(({ path }) => <path d={path} class="road-edge" stroke-width="15" />)}
+      {roads.map(({ path }) => <path d={path} class="road" stroke-width="10" />)}
     </g>
-    {Object.values(towns).map(({ x, y }) => <circle cx={x} cy={y} r="8" fill="#fbfaf4" stroke="#c0c8b4" stroke-width="2.5" />)}
+    {Object.values(towns).map(({ x, y }) => <circle cx={x} cy={y} r="8" class="town" stroke-width="2.5" />)}
     {
       campsites.map((id) => (
-        <path d={`M${towns[id].x - 15} ${towns[id].y - 16}l15-23 15 23z`} fill="#56736b" />
+        <path d={`M${towns[id].x - 15} ${towns[id].y - 16}l15-23 15 23z`} class="tent" />
       ))
     }
     <g data-camp style="opacity: 0">
-      <circle r="24" fill="none" stroke={you.color} stroke-width="4" stroke-dasharray="7 5"></circle>
+      <circle r="24" class="camp" fill="none" stroke-width="4" stroke-dasharray="7 5"></circle>
     </g>
     {
       travelers.map(({ id, name, color, start }) => (
-        <g data-area={id} class="area" transform={`translate(${towns[start].x} ${towns[start].y})`}>
-          <circle r={areaRadius} fill={color} fill-opacity="0.2" stroke={color} stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" />
-          <text text-anchor="middle" dy="0.36em" fill={color}>{name[0]}</text>
+        <g data-area={id} class="area" style={`--who: ${color}`} transform={`translate(${towns[start].x} ${towns[start].y})`}>
+          <circle r={areaRadius} fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" />
+          <text text-anchor="middle" dy="0.36em" fill="currentColor">{name[0]}</text>
         </g>
       ))
     }
-    <g data-your-area class="area" style="opacity: 0">
-      <circle r={areaRadius} fill={you.color} fill-opacity="0.2" stroke={you.color} stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"></circle>
-      <text text-anchor="middle" dy="0.36em" fill={you.color}>You</text>
+    <g data-your-area class="area" style={`--who: ${you.color}; opacity: 0`}>
+      <circle r={areaRadius} fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"></circle>
+      <text text-anchor="middle" dy="0.36em" fill="currentColor">You</text>
     </g>
     {
       [...travelers.map(({ id, color }) => ({ id, color })).reverse(), { id: "", color: you.color }].map(({ id, color }) => (
