@@ -232,9 +232,14 @@ main > .case { display: grid; grid-template-columns: 15rem minmax(0, 47.5rem); g
   .jobs li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (max-width: 480px) {
-  .top nav { order: 1; width: 100%; gap: 0 0.95rem; font-size: 0.92rem; }
+/* The name, menu and theme button no longer fit on one line */
+@media (max-width: 760px) {
+  .top nav { order: 1; width: 100%; }
   .top nav + .theme { margin-left: auto; }
+}
+
+@media (max-width: 480px) {
+  .top nav { gap: 0 clamp(0.45rem, 3.8vw, 0.95rem); font-size: clamp(0.78rem, 3.9vw, 0.92rem); }
   .map canvas { aspect-ratio: 1; }
   .case-body .chain li { grid-template-columns: minmax(0, 1fr); }
   .map-bar { min-height: 3.6rem; }
