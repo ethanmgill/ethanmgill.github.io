@@ -18,6 +18,6 @@ export const categories: Record<CategoryId, Category> = {
   },
   "in-progress": {
     title: "In progress",
-    intro: "What I am building now. These projects are unfinished and still changing.",
+    intro: "What I am working on now. It is unfinished and still changing.",
   },
 };

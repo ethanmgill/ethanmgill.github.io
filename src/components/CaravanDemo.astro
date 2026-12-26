@@ -1,0 +1,94 @@
+---
+import { areaRadius, campsites, mapSize, roads, towns, travelers, you } from "../scripts/caravan/world.ts";
+
+const hills = [[118, 150, 1.1], [160, 168, 0.8], [330, 175, 0.75], [505, 330, 0.7]];
+const trees = [[285, 318], [305, 304], [324, 322], [345, 306], [268, 302], [700, 420], [722, 408], [150, 320], [170, 306], [560, 100], [582, 88], [30, 400], [52, 414], [350, 20], [372, 30]];
+---
+
+<div class="caravan" data-caravan>
+  <svg
+    viewBox={`0 0 ${mapSize.width} ${mapSize.height}`}
+    role="img"
+    aria-label="Made-up road map. Your van is shown exactly. Three other travelers appear only as wide shaded areas until they agree to meet."
+  >
+    <rect width="100%" height="100%" fill="#dfe5d3"></rect>
+    <path d="M560 150q50-48 112-22t22 72-92 20-84-20 42-50z" fill="#a9ced1"></path>
+    <path d="M0 330q60 20 90 80t10 60H0z" fill="#a9ced1"></path>
+    {
+      hills.map(([x, y, s]) => (
+        <g transform={`translate(${x} ${y}) scale(${s})`}>
+          <path d="M-46 24L-8-34 34 24z" fill="#b4bfa4" />
+          <path d="M-8-34L34 24H4z" fill="#9fad90" />
+        </g>
+      ))
+    }
+    {trees.map(([x, y]) => <path d={`M${x - 8} ${y + 10}l8-24 8 24z`} fill="#7f9f82" />)}
+    <g fill="none" stroke-linecap="round">
+      {roads.map(({ path }) => <path d={path} stroke="#c0c8b4" stroke-width="15" />)}
+      {roads.map(({ path }) => <path d={path} stroke="#fbfaf4" stroke-width="10" />)}
+    </g>
+    {Object.values(towns).map(({ x, y }) => <circle cx={x} cy={y} r="8" fill="#fbfaf4" stroke="#c0c8b4" stroke-width="2.5" />)}
+    {
+      campsites.map((id) => (
+        <path d={`M${towns[id].x - 15} ${towns[id].y - 16}l15-23 15 23z`} fill="#56736b" />
+      ))
+    }
+    <g data-camp style="opacity: 0">
+      <circle r="24" fill="none" stroke={you.color} stroke-width="4" stroke-dasharray="7 5"></circle>
+    </g>
+    {
+      travelers.map(({ id, name, color, start }) => (
+        <g data-area={id} class="area" transform={`translate(${towns[start].x} ${towns[start].y})`}>
+          <circle r={areaRadius} fill={color} fill-opacity="0.2" stroke={color} stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" />
+          <text text-anchor="middle" dy="0.36em" fill={color}>{name[0]}</text>
+        </g>
+      ))
+    }
+    <g data-your-area class="area" style="opacity: 0">
+      <circle r={areaRadius} fill={you.color} fill-opacity="0.2" stroke={you.color} stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"></circle>
+      <text text-anchor="middle" dy="0.36em" fill={you.color}>You</text>
+    </g>
+    {
+      [...travelers.map(({ id, color }) => ({ id, color })).reverse(), { id: "", color: you.color }].map(({ id, color }) => (
+        <g
+          data-van={id || undefined}
+          data-your-van={id ? undefined : ""}
+          style={id ? "opacity: 0" : undefined}
+          transform={id ? undefined : `translate(${towns[you.start].x} ${towns[you.start].y})`}
+        >
+          <rect x="-16" y="-9" width="32" height="18" rx="4" fill={color} stroke="#fff" stroke-width="2" />
+          <rect x="6" y="-6" width="5" height="12" rx="1.5" fill="#12292e" />
+          <rect x="-11" y="-5" width="12" height="10" rx="1.5" fill="#fff" fill-opacity="0.55" />
+        </g>
+      ))
+    }
+  </svg>
+
+  <div class="caravan-side">
+    <p class="caravan-message" data-message aria-live="polite">The orange van is you. Say hello to a traveler to ask if they want to meet.</p>
+    <ul>
+      {
+        travelers.map(({ id, name, color }) => (
+          <li data-traveler={id} tabindex="-1">
+            <span class="badge" style={`background: ${color}`} aria-hidden="true">{name[0]}</span>
+            <span><strong>{name}</strong><br /><span data-stage>Somewhere in this area</span></span>
+            <button type="button" aria-label={`Say hello to ${name}`}>Say hello</button>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="caravan-controls">
+      <button type="button" data-stranger aria-pressed="false">See what strangers see</button>
+      <button type="button" data-pause>Pause</button>
+      <button type="button" data-restart>Start over</button>
+    </div>
+  </div>
+  <p class="caravan-note">An illustration of the idea with made-up people and places, not a preview of the app.</p>
+</div>
+
+<script>
+  import { startCaravan } from "../scripts/caravan/index.ts";
+
+  const root = document.querySelector<HTMLElement>("[data-caravan]");
+  if (root) startCaravan(root);
+</script>
