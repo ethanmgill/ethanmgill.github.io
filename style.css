@@ -1,0 +1,91 @@
+:root {
+  --paper: #edf1f1;
+  --ink: #12292e;
+  --soft: #48605f;
+  --line: #c3cfcf;
+  --panel: #0f262b;
+  --signal: #c2410c;
+  --pad: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.12; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--signal); }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+section, footer { scroll-margin-top: 1rem; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 2; }
+
+.top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 0.25rem 2rem; padding: 1.1rem var(--pad);
+}
+.top a { text-decoration: none; padding: 0.4rem 0; }
+.name { font-weight: 750; font-stretch: 115%; font-size: 1.15rem; }
+.top nav { display: flex; gap: 1.5rem; }
+
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--pad) clamp(3.5rem, 8vw, 7rem);
+}
+h1 { font-size: clamp(2.3rem, 4.7vw, 4.3rem); font-weight: 750; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.02; }
+.hero-text > p { margin-top: 1.5rem; max-width: 33rem; font-size: 1.15rem; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.button {
+  background: var(--signal); color: #fff; text-decoration: none; font-weight: 650;
+  padding: 0.7rem 1.2rem; border-radius: 4px;
+}
+.button:hover { background: #9a3412; color: #fff; }
+.scan canvas { display: block; width: 100%; aspect-ratio: 5 / 4; background: var(--panel); border-radius: 6px; }
+.scan figcaption { margin-top: 0.7rem; font-size: 0.9rem; color: var(--soft); }
+
+main > section:not(.hero) { padding: 0 var(--pad) clamp(4rem, 8vw, 7rem); }
+h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 720; font-stretch: 110%; letter-spacing: -0.015em; margin-bottom: 1.75rem; }
+h3 { font-size: 1.2rem; font-weight: 680; }
+
+article {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1rem clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0; border-top: 1px solid var(--line);
+}
+article h3 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); letter-spacing: -0.01em; }
+.lead h3 { font-size: clamp(1.7rem, 3.4vw, 2.9rem); font-stretch: 108%; letter-spacing: -0.02em; }
+.meta, .tools { color: var(--soft); font-size: 0.95rem; }
+.meta { margin-top: 0.7rem; max-width: 26rem; }
+.body { max-width: 40rem; display: grid; gap: 0.9rem; }
+.result strong { font-size: 1.7rem; font-weight: 750; font-stretch: 110%; color: var(--signal); margin-right: 0.35rem; line-height: 1.2; }
+.more { display: flex; gap: 1.5rem; font-weight: 600; }
+
+.builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2.25rem clamp(2rem, 4vw, 3.5rem); }
+.builds p { margin-top: 0.5rem; max-width: 30rem; }
+
+.jobs li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.jobs p { margin-top: 0.35rem; max-width: 42rem; }
+.when { color: var(--soft); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem 3rem; margin-top: 2.5rem; }
+.facts p { margin-top: 0.5rem; }
+
+footer { background: var(--panel); color: #e6eeed; padding: clamp(3rem, 7vw, 5.5rem) var(--pad); }
+footer h2 { margin-bottom: 1rem; max-width: 22ch; }
+footer .links { margin-top: 1.75rem; }
+footer a:not(.button):hover { color: #fdba74; }
+footer :focus-visible { outline-color: #fdba74; }
+
+@media (max-width: 800px) {
+  .hero, article { grid-template-columns: minmax(0, 1fr); }
+  .jobs li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
