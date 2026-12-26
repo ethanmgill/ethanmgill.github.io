@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+
+const description =
+  "Computer science graduate from James Madison University with a robotics minor, working on delivery robots at Avride.";
+---
+
+<Base title="About" description={description}>
+  <section class="page-head">
+    <h1>About</h1>
+    <p>I connect systems and fix the data between them, usually where software meets a machine.</p>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li><span class="when">Aug 2026 to present</span><div><h3>Robotics Technician, Avride</h3><p>Diagnose and repair a 30-robot delivery fleet in a team of three, from power units to onboard computers. Part-time.</p></div></li>
+      <li><span class="when">May to Aug 2026</span><div><h3>System Field Analysis Intern, Symbotic</h3><p>Analyzed robotic cell performance, supported testing and go-live, and wrote standard operating procedures.</p></div></li>
+      <li><span class="when">Aug 2025 to May 2026</span><div><h3>Hall Director, James Madison University</h3><p>Led 5 Resident Advisors serving more than 130 residents. Recognized by a JMU vice president for top deliverable rate.</p></div></li>
+      <li><span class="when">Spring 2025, spring 2026</span><div><h3>Autonomous Vehicle Hardware Lead, then Teaching Assistant, JMU</h3><p>Built the cart, then helped the next group of students build on it.</p></div></li>
+    </ol>
+
+    <div class="facts">
+      <div>
+        <h3>Education</h3>
+        <p>B.S. Computer Science, minor in Robotics<br>James Madison University, December 2026</p>
+      </div>
+      <div>
+        <h3>Leadership</h3>
+        <p>President of Theta Tau Engineering Fraternity, leading 16 officers and 80 members.</p>
+      </div>
+      <div>
+        <h3>Tools I use</h3>
+        <p>Python, SQL (Snowflake), JavaScript, Bash, Java, REST APIs, Claude API, ROS2, Linux, Docker, Git, Jira</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,32 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, context, result, tools, links } = project.data;
+const { Content } = await render(project);
+---
+
+<article id={project.id}>
+  <div>
+    <h2>{title}</h2>
+    <p class="meta">{context}</p>
+  </div>
+  <div class="body">
+    <Content />
+    {result && <p class="result"><strong>{result.value}</strong> {result.label}</p>}
+    {tools.length > 0 && <p class="tools">{tools.join(", ")}</p>}
+    {
+      links.length > 0 && (
+        <p class="more">
+          {links.map(({ label, url }) => (
+            <a href={url}>{label}</a>
+          ))}
+        </p>
+      )
+    }
+  </div>
+</article>
