@@ -1,0 +1,41 @@
+---
+import { categories } from "../categories";
+
+const signs = [
+  ...Object.entries(categories).map(([id, { title }]) => ({ id, title })),
+  { id: "about", title: "About" },
+];
+---
+
+<div class="map" data-map>
+  <div class="map-view">
+    <canvas
+      tabindex="0"
+      role="application"
+      aria-label="Drivable map of a small campus. Use the arrow keys to drive a golf cart between buildings, or use the buttons that follow. Every project is also in the list after the map."
+    ></canvas>
+    {
+      signs.map(({ id, title }) => (
+        <button class="sign" type="button" data-sign={id} aria-label={`${title}: drive there`}>
+          {title}
+        </button>
+      ))
+    }
+  </div>
+  <div class="map-bar">
+    <p><span data-status></span> <a data-open href="/robotics/" hidden></a></p>
+    <button type="button" data-autopilot>Pause</button>
+  </div>
+  <p class="map-hint">
+    <span class="for-mouse">Click a building to send the cart there, or click the map and drive with the arrow keys.</span>
+    <span class="for-touch">Tap a building to send the cart there.</span>
+  </p>
+</div>
+<noscript><style>.map { display: none; }</style></noscript>
+
+<script>
+  import { startMap } from "../scripts/map/index.ts";
+
+  const root = document.querySelector<HTMLElement>("[data-map]");
+  if (root) startMap(root);
+</script>

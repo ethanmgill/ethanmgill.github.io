@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import { categories, categoryIds } from "../categories";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<nav class="list" id="work" aria-labelledby="work-title">
+  <h2 id="work-title">All projects</h2>
+  {
+    categoryIds.map((id) => (
+      <div data-place={id}>
+        <h3>
+          <a href={`/${id}/`}>{categories[id].title}</a>
+        </h3>
+        <ul>
+          {projects
+            .filter(({ data }) => data.category === id)
+            .map((project) => (
+              <li>
+                <a href={`/${id}/#${project.id}`}>{project.data.title}</a>
+              </li>
+            ))}
+        </ul>
+      </div>
+    ))
+  }
+  <div data-place="about">
+    <h3><a href="/about/">About</a></h3>
+    <p>Experience, education and tools</p>
+  </div>
+</nav>

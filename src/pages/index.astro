@@ -1,64 +1,30 @@
 ---
-import { getCollection } from "astro:content";
-import { categories, categoryIds } from "../categories";
+import DrivableMap from "../components/DrivableMap.astro";
+import ProjectList from "../components/ProjectList.astro";
 import Base from "../layouts/Base.astro";
 
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const description =
   "Ethan Gill is a computer science graduate who connects systems and fixes the data between them: robot fleets, an autonomous golf cart, and warehouse robotics data.";
 ---
 
 <Base description={description}>
-  <section class="hero">
-    <div class="hero-text">
-      <h1>I connect systems and fix the data between them.</h1>
+  <section class="intro">
+    <h1>I connect systems and fix the data between them.</h1>
+    <div>
       <p>
         Computer science graduate from James Madison University with a robotics minor. I currently
         help keep a 30-robot delivery fleet running at Avride.
       </p>
       <p class="links">
-        <a class="button" href="#work">See my work</a>
+        <a class="button" href="#work">See all projects</a>
         <a href="https://www.linkedin.com/in/ethan-m-gill">LinkedIn</a>
         <a href="https://github.com/ethanmgill">GitHub</a>
       </p>
     </div>
-    <figure class="scan">
-      <canvas
-        id="scan"
-        role="img"
-        aria-label="Animation of a small vehicle driving a loop while a simulated LiDAR sensor maps the buildings around it"
-      ></canvas>
-      <figcaption>
-        A simulated LiDAR scan, drawn live in your browser. The real one rode on a golf cart.
-      </figcaption>
-    </figure>
   </section>
 
-  <section id="work">
-    <h2>Work</h2>
-    <ul class="index">
-      {
-        categoryIds.map((id) => (
-          <li>
-            <h3>
-              <a href={`/${id}/`}>{categories[id].title}</a>
-            </h3>
-            <ul>
-              {projects
-                .filter(({ data }) => data.category === id)
-                .map((project) => (
-                  <li>
-                    <a href={`/${id}/#${project.id}`}>{project.data.title}</a>
-                  </li>
-                ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="explore">
+    <DrivableMap />
+    <ProjectList />
   </section>
 </Base>
-
-<script>
-  import "../scripts/scan.js";
-</script>
