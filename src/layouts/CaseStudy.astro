@@ -1,0 +1,35 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  summary: string;
+  back: { href: string; label: string };
+  facts: { label: string; value: string }[];
+}
+
+const { title, summary, back, facts } = Astro.props;
+---
+
+<Base title={title} description={summary}>
+  <section class="page-head case-head">
+    <p class="back"><a href={back.href}>{back.label}</a></p>
+    <h1>{title}</h1>
+    <p>{summary}</p>
+  </section>
+  <section class="case">
+    <dl>
+      {
+        facts.map(({ label, value }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="case-body">
+      <slot />
+    </div>
+  </section>
+</Base>

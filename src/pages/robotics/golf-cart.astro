@@ -1,0 +1,149 @@
+---
+import boardInstalled from "../../assets/golf-cart/board-installed.jpg";
+import powerConverters from "../../assets/golf-cart/power-converters.jpg";
+import powerSteering from "../../assets/golf-cart/power-steering.jpg";
+import signalBoards from "../../assets/golf-cart/signal-boards.jpg";
+import Figure from "../../components/Figure.astro";
+import CaseStudy from "../../layouts/CaseStudy.astro";
+
+const facts = [
+  { label: "Role", value: "Hardware lead, then teaching assistant" },
+  { label: "When", value: "Spring 2025 and spring 2026" },
+  { label: "Team", value: "Four people on hardware in 2025" },
+  { label: "Tools", value: "Arduino, Python, soldering, multimeter, ROS2, LIO-SAM, Docker" },
+];
+
+const signalPath = [
+  { name: "Laptop", role: "Sends steering, throttle and brake commands from Python" },
+  { name: "Main board", role: "An Arduino Nano turns each command into control signals" },
+  { name: "Junction board", role: "Connects the main board to the cart’s wiring" },
+  { name: "Signal boards", role: "One each for steering, throttle and brake" },
+  { name: "The cart", role: "Responds as if a person were driving" },
+];
+---
+
+<CaseStudy
+  title="Building JMU’s second self-driving golf cart"
+  summary="I led the hardware build of JMU’s second self-driving cart, adapting and improving the design of the first."
+  back={{ href: "/robotics/", label: "Robotics" }}
+  facts={facts}
+>
+  <h2>One working cart, one stock cart</h2>
+  <p>
+    James Madison University had one self-driving golf cart, called James. It had a second cart,
+    Madison, that was completely stock. My team’s job was to give Madison the electronics it needed
+    for a computer to steer, accelerate and brake.
+  </p>
+  <p>
+    Earlier teams had designed the circuit boards and written the control code, but the documentation
+    was scattered. I spent the first two weeks finding the original schematics and moving them into
+    the project’s current repository, so we knew what we were building.
+  </p>
+
+  <h2>How a laptop drives the cart</h2>
+  <ol class="chain">
+    {
+      signalPath.map(({ name, role }) => (
+        <li>
+          <strong>{name}</strong>
+          <span>{role}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <p>A handheld switch chooses between a person driving and the computer driving.</p>
+
+  <h2>What I built</h2>
+  <p>
+    I wrote the plan for Madison’s electronics, then soldered and installed the steering, throttle and
+    brake boards, the junction board and the main board. A teammate helped me run and label the
+    cables between them.
+  </p>
+  <div class="pair">
+    <Figure
+      src={signalBoards}
+      alt="Two small purple circuit boards with black connectors on a workbench, next to a spool of solder"
+      caption="Signal boards after soldering. The connector on the right runs back to the main board."
+    />
+    <Figure
+      src={boardInstalled}
+      alt="A signal board wired between two bundles of cable inside the cart, with a green network cable plugged in"
+      caption="A signal board installed in the cart, joined into the existing wiring."
+    />
+  </div>
+  <p>I also changed two things from James’s design:</p>
+  <ul>
+    <li>
+      I put the power steering controller under the hood, where it is out of the way and protected from
+      knocks.
+    </li>
+    <li>I designed and 3D printed a buffer to hold the main board off the wall of the cart.</li>
+  </ul>
+  <div class="pair">
+    <Figure
+      src={powerSteering}
+      alt="A finned metal power steering controller with cables attached, resting on black plastic bodywork"
+      caption="The power steering controller."
+    />
+    <Figure
+      src={powerConverters}
+      alt="A hand holding two power converters, both labeled 36 or 48 volts in and 12 volts out"
+      caption="Converters that step the 36 or 48 volt supply down to 12 volts."
+    />
+  </div>
+
+  <h2>The junction board that didn’t match</h2>
+  <p>
+    After I assembled Madison’s new junction board, I found that it was faulty. To work out why, I went
+    through the wiring diagrams and traced continuity across the board with a multimeter. The problem
+    was the design itself: the boards we had ordered were not laid out the same way as the one James used.
+  </p>
+  <p>
+    My team soldered a replacement using spare boards left over from earlier semesters.
+  </p>
+
+  <h2>Testing against a cart that works</h2>
+  <p>
+    A new board in a new cart leaves too many places for a fault to hide. So I swapped Madison’s boards
+    into James one at a time. If James still drove, the board was good. Only then did I test everything
+    together on Madison.
+  </p>
+  <p>
+    One throttle and brake fault turned out not to be a board at all. It was a loose connection inside
+    the handheld switch, which I fixed by resoldering it.
+  </p>
+  <p>
+    By the end of the semester, Madison’s steering, throttle and brakes all ran from a laptop.
+  </p>
+  <figure>
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/3YGEukU_72o"
+      title="Video: testing Madison’s computer-controlled steering and throttle at night"
+      loading="lazy"
+      allow="encrypted-media; picture-in-picture"
+      allowfullscreen></iframe>
+    <figcaption>Testing Madison’s computer-controlled steering and throttle.</figcaption>
+  </figure>
+
+  <h2>Coming back as a teaching assistant</h2>
+  <p>
+    In spring 2026 I returned as a teaching assistant, coordinating 20 students on 5 teams through
+    two-week sprints and reviewing their pull requests before merge.
+  </p>
+  <p>
+    I had started 2025 by hunting for old work, so I cared about what each class leaves behind. I managed
+    accounts, permissions and Docker access on the shared laptops. I also helped change the workflow so
+    that teams no longer left code on machines that get wiped at the end of the semester.
+  </p>
+  <p>
+    That semester I helped integrate IMU and LiDAR localization with LIO-SAM, which cut localization
+    dropouts to nearly zero.
+  </p>
+  <p class="result"><strong>90%</strong> navigation completion rate in spring 2026</p>
+
+  <h2>What was hardest</h2>
+  <p>
+    Learning to read electrical wiring diagrams. I came from software, and this was a long way outside
+    it. It is also what let me find the junction board fault.
+  </p>
+</CaseStudy>

@@ -13,6 +13,8 @@ const projects = defineCollection({
     order: z.number(),
     result: z.object({ value: z.string(), label: z.string() }).optional(),
     tools: z.array(z.string()).default([]),
+    // Path of a longer write-up, if there is one.
+    caseStudy: z.string().startsWith("/").optional(),
     // Interactive demo shown under the write-up.
     demo: z.enum(["caravan"]).optional(),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),

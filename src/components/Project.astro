@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, context, result, tools, links, demo } = project.data;
+const { title, context, result, tools, links, demo, caseStudy } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -21,8 +21,9 @@ const { Content } = await render(project);
     {result && <p class="result"><strong>{result.value}</strong> {result.label}</p>}
     {tools.length > 0 && <p class="tools">{tools.join(", ")}</p>}
     {
-      links.length > 0 && (
+      (caseStudy || links.length > 0) && (
         <p class="more">
+          {caseStudy && <a href={caseStudy}>Read the case study</a>}
           {links.map(({ label, url }) => (
             <a href={url}>{label}</a>
           ))}
